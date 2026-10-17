@@ -1,6 +1,6 @@
 # ckl-mcp
 
-[![CI](https://github.com/Priyendu/ckl-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Priyendu/ckl-mcp/actions/workflows/ci.yml)
+[![CI](https://github.com/AthenaCyberDefense/ckl-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/AthenaCyberDefense/ckl-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 > **Maintained by [Athena Cyber Defense LLC](https://athenacyberdefense.com/)**, building automated
@@ -41,7 +41,7 @@ Copilot, Cursor, and the client SDKs from all three model vendors. See
 
 ### 1. Get the server
 
-**Download** the latest build from [Releases](https://github.com/Priyendu/ckl-mcp/releases) and unpack it.
+**Download** the latest build from [Releases](https://github.com/AthenaCyberDefense/ckl-mcp/releases) and unpack it.
 Builds are published for Windows x64 (zip), Linux x64 and macOS Apple silicon (tar.gz). The
 self-contained builds need nothing else; the Windows framework-dependent one needs the
 [.NET 8 runtime](https://dotnet.microsoft.com/download/dotnet/8.0). On Linux and macOS you may need
@@ -51,7 +51,7 @@ build is not code-signed. Any other platform (for example Intel Macs or Linux AR
 **Or build from source** (requires the .NET SDK, 8 or newer):
 
 ```
-git clone https://github.com/Priyendu/ckl-mcp.git
+git clone https://github.com/AthenaCyberDefense/ckl-mcp.git
 cd ckl-mcp
 dotnet publish src/CklMcp.Server -c Release -o publish
 ```
@@ -533,7 +533,7 @@ restricted networks.
 - **Maintainer:** [Athena Cyber Defense LLC](https://athenacyberdefense.com/). For enterprise
   support, NIST SP 800-53 control mapping, or OSCAL-based ATO acceleration, contact us through the
   website. Bug reports and feature requests go in
-  [GitHub Issues](https://github.com/Priyendu/ckl-mcp/issues); security reports follow
+  [GitHub Issues](https://github.com/AthenaCyberDefense/ckl-mcp/issues); security reports follow
   [SECURITY.md](SECURITY.md).
 
 ckl-mcp is a tool to support assessments. Its output is advisory and does not replace a formal
