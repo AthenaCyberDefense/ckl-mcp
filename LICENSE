@@ -1,6 +1,8 @@
 MIT License
 
-Copyright (c) 2026 Priyendu
+Copyright (c) 2026 Athena Cyber Defense LLC
+Portions copyright (c) 2026 Priyendu Subashchandran (the core engine in src/CklMcp.Core, derived
+from Ckl-viewer, https://github.com/Priyendu/Ckl-viewer)
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal

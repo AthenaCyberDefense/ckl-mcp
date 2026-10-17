@@ -1,13 +1,14 @@
 # Third-party notices
 
-ckl-mcp is released under the [MIT License](LICENSE). It builds on the following components, which are
+ckl-mcp is copyright Athena Cyber Defense LLC and released under the [MIT License](LICENSE). It builds
+on the following components, which are
 distributed under their own licenses. Versions are those resolved at the time of writing; run
 `dotnet list src/CklMcp.Server package --include-transitive` for the current set.
 
 ## Ckl-viewer
 
 `src/CklMcp.Core` is derived from [Ckl-viewer](https://github.com/Priyendu/Ckl-viewer) (MIT,
-Copyright (c) 2026 Priyendu, the same author as this project).
+Copyright (c) 2026 Priyendu Subashchandran, founder of Athena Cyber Defense LLC).
 
 ## Apache License 2.0
 

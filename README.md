@@ -3,6 +3,11 @@
 [![CI](https://github.com/Priyendu/ckl-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/Priyendu/ckl-mcp/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+> **Maintained by [Athena Cyber Defense LLC](https://athenacyberdefense.com/)**, building automated
+> ATO-as-Code and multi-agent compliance systems.
+> [Contact us](https://athenacyberdefense.com/) for enterprise NIST SP 800-53 mapping and OSCAL
+> acceleration.
+
 An [MCP](https://modelcontextprotocol.io) (Model Context Protocol) server that lets an AI agent work
 with **DISA STIG checklists** (`.ckl` / `.cklb`): load and query them, record findings, apply SCAP scan
 results, carry a prior assessment into a new STIG release, and produce Excel reports.
@@ -515,7 +520,21 @@ pull requests are welcome; parsing or reporting changes generally belong in Ckl-
 
 To report a security problem, see [SECURITY.md](SECURITY.md).
 
-## License
+## License and maintainer
 
-[MIT](LICENSE). Third-party components are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-Ckl-viewer, the source of the core engine, is also MIT-licensed and by the same author.
+ckl-mcp is free and open source under the [MIT License](LICENSE), and it stays that way: use it,
+modify it, and ship it inside your own environment, including air-gapped, GovCloud and other
+restricted networks.
+
+- **Copyright:** Athena Cyber Defense LLC. The core engine in `src/CklMcp.Core` is derived from
+  [Ckl-viewer](https://github.com/Priyendu/Ckl-viewer) (MIT, copyright Priyendu Subashchandran), and
+  that notice is kept in [LICENSE](LICENSE) as the MIT License requires.
+- **Third-party components** are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+- **Maintainer:** [Athena Cyber Defense LLC](https://athenacyberdefense.com/). For enterprise
+  support, NIST SP 800-53 control mapping, or OSCAL-based ATO acceleration, contact us through the
+  website. Bug reports and feature requests go in
+  [GitHub Issues](https://github.com/Priyendu/ckl-mcp/issues); security reports follow
+  [SECURITY.md](SECURITY.md).
+
+ckl-mcp is a tool to support assessments. Its output is advisory and does not replace a formal
+evaluation by a Security Control Assessor (SCA) or an Authorizing Official's decision.
