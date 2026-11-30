@@ -480,3 +480,23 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Secrets and local credentials - never commit
+# (the README's HTTP mode suggests creating token.txt; keep it out of git)
+.env
+.env.*
+!.env.example
+.mcp.json
+token.txt
+*.token
+secrets.json
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+.npmrc
+.netrc
+
+# Local packaging output
+dist/
