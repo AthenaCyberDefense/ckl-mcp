@@ -44,11 +44,11 @@ Copilot, Cursor, and the client SDKs from all three model vendors. See
 **Download** the latest build from [Releases](https://github.com/AthenaCyberDefense/ckl-mcp/releases) and unpack it.
 Builds are published for Windows x64 (zip), Linux x64 and macOS Apple silicon (tar.gz). The
 self-contained builds need nothing else; the Windows framework-dependent one needs the
-[.NET 8 runtime](https://dotnet.microsoft.com/download/dotnet/8.0). On Linux and macOS you may need
+[.NET 10 runtime](https://dotnet.microsoft.com/download/dotnet/10.0). On Linux and macOS you may need
 `chmod +x CklMcp.Server`, and on macOS, `xattr -d com.apple.quarantine CklMcp.Server` because the
 build is not code-signed. Any other platform (for example Intel Macs or Linux ARM) can build from source.
 
-**Or build from source** (requires the .NET SDK, 8 or newer):
+**Or build from source** (requires the .NET SDK, 10 or newer):
 
 ```
 git clone https://github.com/AthenaCyberDefense/ckl-mcp.git
@@ -62,7 +62,7 @@ forward slashes in JSON on Windows (`C:/tools/ckl-mcp/CklMcp.Server.exe`) to avo
 
 A second executable, `CklMcp.Http`, serves the same tools over HTTP. You only need it for hosted model
 APIs or remote clients (see [HTTP mode](#http-mode)). It is built from `src/CklMcp.Http`, and its
-framework-dependent build also needs the [ASP.NET Core 8 runtime](https://dotnet.microsoft.com/download/dotnet/8.0)
+framework-dependent build also needs the [ASP.NET Core 10 runtime](https://dotnet.microsoft.com/download/dotnet/10.0)
 (the self-contained builds need nothing). The stdio server has no network code and needs only the base
 .NET runtime.
 
