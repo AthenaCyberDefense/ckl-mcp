@@ -16,9 +16,8 @@ jobs:
 
       - uses: actions/setup-dotnet@v5
         with:
-          # SDK 10 understands the .slnx solution; runtime 8 runs the net8.0 tests.
+          # SDK 10 understands the .slnx solution and runs the net10.0 tests.
           dotnet-version: |
-            8.0.x
             10.0.x
 
       - name: Test
@@ -62,7 +61,6 @@ jobs:
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: |
-            8.0.x
             10.0.x
 
       - name: Publish and pack
@@ -109,4 +107,4 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --title "ckl-mcp $GITHUB_REF_NAME" \
             --generate-notes \
-            --notes "MCP stdio server for DISA STIG checklists. Point your MCP client (Claude, Codex, Gemini CLI, VS Code Copilot, Cursor) at the executable; the README has a config snippet for each. Windows: the framework-dependent zip needs the [.NET 8 Runtime](https://dotnet.microsoft.com/download/dotnet/8.0); the self-contained zip needs nothing. Linux and macOS: self-contained tarballs; run \`chmod +x CklMcp.Server\` if needed. macOS builds are not code-signed, so if Gatekeeper blocks the file run \`xattr -d com.apple.quarantine CklMcp.Server\`. The macOS build is untested by the maintainer. The CklMcp-Http-* archives hold the optional HTTP server for hosted model APIs and remote clients (see the README's HTTP mode section); its framework-dependent build also needs the ASP.NET Core 8 runtime. Unclassified data only."
+            --notes "MCP stdio server for DISA STIG checklists. Point your MCP client (Claude, Codex, Gemini CLI, VS Code Copilot, Cursor) at the executable; the README has a config snippet for each. Windows: the framework-dependent zip needs the [.NET 10 Runtime](https://dotnet.microsoft.com/download/dotnet/10.0); the self-contained zip needs nothing. Linux and macOS: self-contained tarballs; run \`chmod +x CklMcp.Server\` if needed. macOS builds are not code-signed, so if Gatekeeper blocks the file run \`xattr -d com.apple.quarantine CklMcp.Server\`. The macOS build is untested by the maintainer. The CklMcp-Http-* archives hold the optional HTTP server for hosted model APIs and remote clients (see the README's HTTP mode section); its framework-dependent build also needs the ASP.NET Core 10 runtime. Unclassified data only."
