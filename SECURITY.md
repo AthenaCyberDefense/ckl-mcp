@@ -38,6 +38,19 @@ token, and `--root`. It has **no built-in TLS**, and it uses one shared workspac
 anyone with the token can see and edit what any other client loaded. If you expose it through a tunnel,
 the token is the only barrier: use a long random one and `--read-only` / `--root` where you can.
 
+## Verifying a release
+
+Releases built after v0.3.0 include `SHA256SUMS`, a CycloneDX SBOM for each executable
+(`*.cdx.json`), and signed build provenance. To confirm that a download was built by this
+repository's release workflow:
+
+```
+gh attestation verify <file> --repo AthenaCyberDefense/ckl-mcp --signer-workflow AthenaCyberDefense/ckl-mcp/.github/workflows/release.yml
+```
+
+The SBOMs list NuGet dependencies. They do not list the .NET runtime files bundled in the
+self-contained builds. Provenance is not code signing: the Windows and macOS executables are unsigned.
+
 ## In scope
 
 - Path handling that escapes `--root`
