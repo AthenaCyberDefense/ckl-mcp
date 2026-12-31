@@ -25,12 +25,12 @@ The full license text is at <https://www.apache.org/licenses/LICENSE-2.0>.
 
 | Package | Version |
 |---|---|
-| ClosedXML | 0.104.2 |
-| ClosedXML.Parser | 1.2.0 |
-| DocumentFormat.OpenXml, DocumentFormat.OpenXml.Framework | 3.1.1 |
+| ClosedXML | 0.105.1 |
+| ClosedXML.Parser | 2.0.0 |
+| DocumentFormat.OpenXml, DocumentFormat.OpenXml.Framework | 3.5.1 |
 | ExcelNumberFormat | 1.1.0 |
-| RBush | 4.0.0 |
-| System.IO.Packaging | 8.0.1 |
+| RBush.Signed | 4.0.0 |
+| System.IO.Packaging | 10.0.2 |
 | Microsoft.Extensions.Hosting, .Configuration, .DependencyInjection, .Logging, .Options and related `Microsoft.Extensions.*` packages | 11.0.x |
 | Microsoft.Extensions.AI.Abstractions | 11.1.0 |
 | System.Diagnostics.DiagnosticSource, System.Diagnostics.EventLog, System.IO.Pipelines, System.Text.Encodings.Web, System.Text.Json | 11.0.x |
