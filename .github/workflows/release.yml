@@ -12,13 +12,19 @@ jobs:
   windows:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           # SDK 10 understands the .slnx solution and runs the net10.0 tests.
           dotnet-version: |
             10.0.x
+
+      # Fails on any known vulnerability, including ones in transitive packages.
+      - name: Audit NuGet packages
+        run: dotnet restore CklMcp.slnx -p:NuGetAudit=true -p:NuGetAuditMode=all -p:NuGetAuditLevel=low "-warnaserror:NU1900;NU1901;NU1902;NU1903;NU1904;NU1905"
 
       - name: Test
         run: dotnet test CklMcp.slnx -c Release
@@ -47,7 +53,7 @@ jobs:
           Compress-Archive -Path publish/http-fd/* -DestinationPath "CklMcp-Http-$version-win-x64-framework-dependent.zip"
           Compress-Archive -Path publish/http-sc/* -DestinationPath "CklMcp-Http-$version-win-x64-self-contained.zip"
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: dist-windows
           path: "*.zip"
@@ -56,9 +62,11 @@ jobs:
   unix:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
 
-      - uses: actions/setup-dotnet@v5
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
           dotnet-version: |
             10.0.x
@@ -81,23 +89,68 @@ jobs:
             done
           done
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: dist-unix
           path: "*.tar.gz"
 
+  # Generates one CycloneDX SBOM per executable. Kept apart from the release job so the tool never
+  # runs with permission to publish.
+  sbom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: |
+            10.0.x
+
+      - name: Generate SBOMs
+        shell: bash
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          if [ "$GITHUB_REF_TYPE" != "tag" ]; then version=ci; fi
+          dotnet tool restore
+          dotnet restore CklMcp.slnx
+          dotnet dotnet-CycloneDX src/CklMcp.Server/CklMcp.Server.csproj -o sbom -F Json -fn "CklMcp-$version.cdx.json"
+          dotnet dotnet-CycloneDX src/CklMcp.Http/CklMcp.Http.csproj -o sbom -F Json -fn "CklMcp-Http-$version.cdx.json"
+
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dist-sbom
+          path: sbom/*.cdx.json
+          if-no-files-found: error
+
   release:
     if: github.ref_type == 'tag'
-    needs: [windows, unix]
+    needs: [windows, unix, sbom]
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      id-token: write # signs the attestation through Sigstore
+      attestations: write
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5.0.0
         with:
           pattern: dist-*
           merge-multiple: true
           path: dist
+
+      - name: Write checksums
+        working-directory: dist
+        run: |
+          sha256sum -- * > ../SHA256SUMS
+          mv ../SHA256SUMS .
+
+      # Signed SLSA provenance: ties each file to this repository, workflow and commit.
+      # Runs before publishing, so a failed attestation means no release.
+      - name: Attest build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/*
 
       - name: Create GitHub release
         env:
